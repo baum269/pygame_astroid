@@ -15,4 +15,7 @@ class Shot(CircleShape):
         pygame.draw.circle(screen,"white", self.position, self.radius, LINE_WIDTH)
     
     def update(self, dt):
-        self.position += self.velocity * dt
+        unit_vector = pygame.Vector2(0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed_vector = rotated_vector * PLAYER_SHOOT_SPEED * dt
+        self.position += rotated_with_speed_vector
