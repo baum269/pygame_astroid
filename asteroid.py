@@ -1,8 +1,9 @@
+import pygame
 from circleshape import *
 from constants import *
 
 class Asteroid(CircleShape):
-    def __init__(self, x, y, radius):
+    def __init__(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
     
     def draw(self, screen):
